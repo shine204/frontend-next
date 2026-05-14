@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+/* ==========================
+   Variáveis Globais
+========================== */
+:root {
+  --radius: 0.625rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+
+  /* Alertas Light */
+  --alert-success-bg: oklch(0.9 0.3 120);
+  --alert-success-border: oklch(0.6 0.3 120);
+  --alert-success-text: oklch(0.1 0 0);
+
+  --alert-error-bg: oklch(0.95 0.3 30);
+  --alert-error-border: oklch(0.7 0.3 30);
+  --alert-error-text: oklch(0.1 0 0);
+
+  --alert-warning-bg: oklch(0.95 0.3 90);
+  --alert-warning-border: oklch(0.7 0.3 90);
+  --alert-warning-text: oklch(0.1 0 0);
+}
+
+/* ==========================
+   Dark Mode
+========================== */
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+
+  /* Alertas Dark */
+  --alert-success-bg: oklch(0.2 0.3 120);
+  --alert-success-border: oklch(0.4 0.3 120);
+  --alert-success-text: oklch(0.95 0 0);
+
+  --alert-error-bg: oklch(0.3 0.3 30);
+  --alert-error-border: oklch(0.5 0.3 30);
+  --alert-error-text: oklch(0.95 0 0);
+
+  --alert-warning-bg: oklch(0.3 0.3 90);
+  --alert-warning-border: oklch(0.5 0.3 90);
+  --alert-warning-text: oklch(0.95 0 0);
+}
+
+/* ==========================
+   Base Styles
+========================== */
+@layer base {
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans, sans-serif);
+  }
+
+  input, textarea, select, button {
+    background-color: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border, #ccc);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    font-family: var(--font-sans, sans-serif);
+  }
+
+  ::placeholder {
+    color: var(--muted-foreground);
+  }
+
+  table {
+    border-collapse: collapse;
+    color: var(--foreground);
+  }
+
+  th {
+    font-weight: 600;
+    color: var(--foreground);
+  }
+
+  td {
+    color: var(--foreground);
+  }
+}
+
+/* ==========================
+   Animação fadeIn
+========================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================
+   Alertas - Componente Unificado
+========================== */
+@layer components {
+  .alert-system {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    border-width: 1px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    font-size: 0.875rem;
+    font-weight: 500;
+
+    /* animação */
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  /* Tipos via data-type */
+  .alert-system[data-type="success"] {
+    background-color: var(--alert-success-bg);
+    border-color: var(--alert-success-border);
+    color: var(--alert-success-text);
+  }
+
+  .alert-system[data-type="error"] {
+    background-color: var(--alert-error-bg);
+    border-color: var(--alert-error-border);
+    color: var(--alert-error-text);
+  }
+
+  .alert-system[data-type="warning"] {
+    background-color: var(--alert-warning-bg);
+    border-color: var(--alert-warning-border);
+    color: var(--alert-warning-text);
+  }
+}
